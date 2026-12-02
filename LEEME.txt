@@ -1,0 +1,28 @@
+CONTROL DE PASAJEROS – EMBARQUE v9 (corrección de cámara)
+ARCHIVOS PARA GITHUB
+Suba estos archivos a la raíz del repositorio Embarque, reemplazando los anteriores:
+- index.html
+- sw.js
+- icon-192.png
+- icon-512.png
+- manifest.webmanifest (conserve el que ya tiene; no cambia)
+Después espere 2–3 minutos. En el celular: cierre la app por completo y ábrala de nuevo. Arriba debe decir v9.
+Si sigue diciendo v8: abra la app en Chrome con internet, recargue la página (deslizar hacia abajo) y vuelva a abrirla. NO borre los datos del sitio: ahí están el padrón y los viajes.
+
+QUÉ SE CORRIGIÓ EN LA CÁMARA
+1. Elige la cámara trasera PRINCIPAL (en Samsung Chrome a veces abría la gran angular, que no enfoca de cerca). El botón «Cambiar cámara» recorre todas las cámaras y la app recuerda la última que funcionó.
+2. Resolución Full HD (1920×1080) en lugar de 1280×720: el código PDF417 del DNI es muy denso y a 720p no se lee.
+3. Enfoque, exposición y balance de blancos continuos (si el celular lo permite) y ENFOQUE AL TOCAR la imagen.
+4. Control de ZOOM (inicia en 2×): permite alejar el celular 15–25 cm, donde sí enfoca y se mueve menos.
+5. Lee solo la zona del recuadro verde, ampliada, y cada cierto tiempo toda la imagen.
+6. Doble lector: nativo de Chrome + ZXing de respaldo. En v8, si Chrome no ofrecía formatos, la cámara fallaba sin usar el respaldo.
+7. El recuadro verde ahora coincide con la imagen (en v8 estaba desplazado respecto al video).
+8. Si lee un código sin DNI, sigue escaneando y lo avisa, en vez de cerrar la cámara.
+9. Debajo de la cámara aparece una línea de diagnóstico: cámara, resolución, enfoque y lector activo.
+
+CÓMO ESCANEAR
+- Chrome actualizado y permiso de cámara permitido.
+- DNI: celular horizontal, código completo dentro del recuadro, a 15–25 cm, zoom 2×. Toque la imagen para enfocar.
+- Evite reflejos (incline un poco el DNI). Use «Linterna» si hay poca luz.
+- La estabilización óptica no se controla desde una app web: apoye los codos o el DNI sobre una superficie.
+- Si no lee en 10 s, digite el DNI en la casilla y pulse Validar.

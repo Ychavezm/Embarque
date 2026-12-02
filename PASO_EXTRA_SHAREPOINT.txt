@@ -1,0 +1,29 @@
+APP EMBARQUE v8 – PASO EXTRA PARA VER PASAJEROS EN “TODOS (SHAREPOINT)”
+
+La app v8 ya abre el detalle al tocar el porcentaje de OCUP. Para los viajes de este celular funciona sin cambiar nada.
+
+Para los viajes de “Todos (SharePoint)”, el flujo «Embarque – Leer viajes» también debe devolver la tabla Embarques. La versión anterior solo devolvía Viajes y, por eso, no tenía nombres ni DNI.
+
+CAMBIO EN POWER AUTOMATE
+1. Abra make.powerautomate.com → Mis flujos → «Embarque – Leer viajes» → Editar.
+2. Cambie el nombre del cuadro que ya enumera tblViajes a: Filas_viajes
+3. Debajo de Filas_viajes agregue Excel Online (Business) → «Enumerar filas presentes en una tabla».
+4. Elija el mismo sitio, el mismo archivo Embarque_Central.xlsx y la tabla tblEmbarques.
+5. Cambie el nombre del nuevo cuadro a: Filas_embarques
+6. En ambos cuadros abra (…) → Configuración → active Paginación → Umbral 20000.
+7. Abra el cuadro «Respuesta».
+8. Conserve Código 200 y estos encabezados:
+   Access-Control-Allow-Origin  →  *
+   Content-Type                 →  application/json
+9. Borre el cuerpo anterior (value). En Cuerpo, abra Expresión (fx) y pegue EXACTAMENTE:
+
+json(concat('{"viajes":', string(body('Filas_viajes')?['value']), ',"embarques":', string(body('Filas_embarques')?['value']), '}'))
+
+10. Guarde el flujo.
+11. En la app: Dashboard → Todos (SharePoint) → Actualizar.
+12. Toque el porcentaje de OCUP. de cualquier viaje. Debe aparecer la lista de pasajeros y el botón «Descargar en Excel».
+
+IMPORTANTE
+- No cambie los nombres tblViajes, tblEmbarques ni sus columnas.
+- La app sigue aceptando la respuesta antigua, pero en ese caso solo muestra los viajes y avisa que falta el detalle.
+- Este archivo es una guía. No es necesario subirlo a GitHub para que funcione la app.
